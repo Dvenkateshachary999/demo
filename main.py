@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 app = FastAPI(
     title="Task Manager API",
     description="A beginner-friendly REST API deployed on OpenShift",
-    version="2.0.0"
+    version="3.0.0"
 )
 
 class TaskCreate(BaseModel):
@@ -23,15 +23,16 @@ next_id = 1
 def home():
     return {
         "message": "Task Manager API is running",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "docs": "/docs"
     }
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
-
-
+    return {
+        "status": "healthy",
+        "version": "3.0.0"
+    }
 @app.get("/tasks")
 def get_tasks():
     return list(tasks.values())
